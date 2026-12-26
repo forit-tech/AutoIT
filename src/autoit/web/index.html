@@ -1,0 +1,77 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AutoIT · Подбор автомобиля</title>
+<link rel="stylesheet" href="/assets/catalog.css">
+<script defer src="/assets/catalog.js"></script>
+<link rel="stylesheet" href="/assets/ownership.css">
+<script defer src="/assets/ownership.js"></script>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="logo"><i></i>Auto<span>IT</span></div>
+  <h1>Подбор автомобиля</h1>
+  <svg viewBox="0 0 480 140" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+    <path opacity=".25" d="M0 119h480M32 75h45M10 86h58M72 44h64M284 19h168"/>
+    <path d="M93 107l-28-6-5-18 8-9-2-15 76-12 54-26q17-7 80-4 19 1 35 11l51 30q69 8 86 24l7 22-45 4M151 108h199M172 50l36-22q12-5 49-4l-3 28zM264 24q27-1 42 9l39 24-82-5zM259 60l-2 39M338 65l-6 34M167 99h158"/>
+    <path stroke="#ff8053" stroke-width="4" d="M65 67l38 1 12 7M409 78l37 5M164 106h106"/>
+    <g stroke-width="3"><circle cx="122" cy="94" r="25"/><circle cx="380" cy="94" r="25"/></g>
+    <circle cx="122" cy="94" r="14"/><circle cx="380" cy="94" r="14"/>
+  </svg>
+</div></header>
+<main class="wrap">
+<div class="switch" aria-label="Разделы" role="group">
+  <button id="browse" aria-pressed="true">Подбор</button>
+  <button id="compare" aria-pressed="false">Сравнение и владение <span id="chosen">0/3</span></button>
+</div>
+<div id="selection" aria-live="polite"></div>
+<div id="catalog">
+<form id="filters">
+  <label>Марка<input list="brand-options" name="brand" placeholder="Любая" maxlength="100"></label>
+  <label>Модель<input list="model-options" name="model" placeholder="Любая" maxlength="100"></label>
+  <label>Кузов<input list="body_type-options" name="body_type" placeholder="Любой" maxlength="100"></label>
+  <label>Рынок<select name="market_region"><option value="">Любой</option></select></label>
+  <label>Коробка<select name="transmission"><option value="">Любая</option></select></label>
+  <fieldset><legend>Мощность, л.с.</legend>
+    <div><input name="min_power" type="number" min="0" max="2147483647" placeholder="От" aria-label="Мощность от">
+    <input name="max_power" type="number" min="0" max="2147483647" placeholder="До" aria-label="Мощность до"></div>
+  </fieldset>
+  <label>Топливо<select name="fuel_type"><option value="">Любое</option></select></label>
+  <label>Привод<select name="drivetrain"><option value="">Любой</option></select></label>
+  <button>Подобрать</button><button class="clear" type="reset">Сбросить</button>
+</form>
+<datalist id="brand-options"></datalist>
+<datalist id="model-options"></datalist>
+<datalist id="body_type-options"></datalist>
+<div role="status" id="options-status"></div>
+<section aria-labelledby="heading">
+  <div class="bar"><h2 id="heading">Модификации <span id="count"></span></h2>
+  <select id="sort" aria-label="Сортировка"><option value="id asc">По умолчанию</option><option value="power_hp desc">Сначала мощнее</option><option value="power_hp asc">Сначала меньше л.с.</option><option value="brand asc">По марке</option><option value="model asc">По модели</option></select></div>
+  <div role="status" id="status"></div>
+  <button hidden id="retry">Повторить</button>
+  <div id="cards"></div>
+  <nav hidden aria-label="Страницы"><button id="prev">Назад</button><span id="page"></span><button id="next">Вперёд</button></nav>
+</section>
+</div>
+<section id="ownership" hidden>
+  <div class="bar"><h2>Сравнение модификаций</h2><button id="clear-cars" class="clear">Очистить выбор</button></div>
+  <p id="compare-hint">Выберите в подборе две или три разные модификации.</p>
+  <div id="specs"></div>
+  <form id="calculator" hidden>
+    <h2>Симулятор владения</h2>
+    <p>Ваши предположения в рублях, без инфляции и кредитов. Пустое поле означает «Нет данных». Если расходов нет, укажите 0. Данные действуют до обновления страницы.</p>
+    <div class="controls">
+      <label>Срок<select id="years"><option value="1">1 год</option><option value="3">3 года</option><option value="5">5 лет</option></select></label>
+      <label>Пробег в год, км<input required id="km" type="number" min="0" max="1000000" step="1" placeholder="Введите пробег"></label>
+    </div>
+    <div id="assumptions"></div>
+    <button id="compute">Рассчитать</button>
+    <button type="button" id="reset-values" class="clear">Очистить расчёт</button>
+  </form>
+  <div id="outcome" role="status"></div>
+</section>
+</main>
+</body></html>
+
