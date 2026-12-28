@@ -9,3 +9,13 @@ __pycache__/
 *.sqlite3
 *.db
 *.parquet
+*.bundle
+*.dump
+.env.*
+!.env.example
+/README.local.md
+/docs/access_requests.md
+/docs/catalog_quality.json
+/docs/catalog_sample.json
+/docs/scale_restore.json
+/docs/scale_test.json

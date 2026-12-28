@@ -1,12 +1,24 @@
 ﻿import unittest
 
 from src.autoit.autodata import CSVLoader, Observation, ingest, normalize
-from src.autoit.import_csv import SAMPLE
+from src.autoit.import_csv import TEMPLATE
+import csv
+import tempfile
+from pathlib import Path
 
 
 class AutoDataTests(unittest.TestCase):
     def setUp(self):
-        self.fields = next(CSVLoader("sample", SAMPLE).records()).fields
+        with tempfile.TemporaryDirectory() as tmp:
+            sample = Path(tmp) / "sample.csv"
+            with sample.open("w", encoding="utf-8", newline="") as stream:
+                stream.write(TEMPLATE.read_text(encoding="utf-8-sig").rstrip() + "\n")
+                csv.writer(stream).writerow([
+                    "LADA", "", "Iskra", "", "", "", "Base", "", "1.6 л", "", "",
+                    "90", "5MT", "", "", "седан", "", "", "",
+                    "https://example.org/iskra", "2026-01-01", "",
+                ])
+            self.fields = next(CSVLoader("sample", sample).records()).fields
 
     def test_units(self):
         row = normalize(self.fields | dict(brand="лада", model="Искра", power_hp="78 кВт",
